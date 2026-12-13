@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to 
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.4] - 2026-12-13
+### Added
+- New Environment variable: `LOOM_ENVIRONMENT_NAME`.
+
+### Changed
+- No longer ignore Vite config.
+- Update CI pipeline to run `composer audit`.
+
 ## [4.0.3] - 2026-09-01
 ### Changed
 - Updated dependency from `cloudbase/latte-helper` to `winningsoftware/latte-helper` and updated all classes and files that referenced
