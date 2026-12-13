@@ -1,7 +1,7 @@
 # Hive
 
 <p>
-<img src="https://img.shields.io/badge/Version-4.1.0-blue" alt="Version 4.1.0">
+<img src="https://img.shields.io/badge/Version-4.1.1-blue" alt="Version 4.1.1">
 <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-40adbc" alt="License GPL-3.0-or-later">
 <img src="https://img.shields.io/badge/Symfony-8.0.13-black?logo=symfony" alt="Symfony 8.0.13">
 </p>
@@ -41,7 +41,7 @@ below.
 
 ### Install JavaScript dependencies
 ```bash
-npm install
+npm ci
 ```
 
 ### Database initialisation

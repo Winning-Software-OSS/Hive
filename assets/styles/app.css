@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'fontawesome-pro.css';
 
 @theme {
   --color-primary: var(--color-yellow-500);

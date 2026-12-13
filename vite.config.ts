@@ -18,6 +18,12 @@ const latteReloadPlugin = {
     }
 }
 
+// Font Awesome Pro is an optional dependency (needs a licence token, see .npmrc).
+// When it is installed its CSS is bundled, otherwise the alias points at an empty file.
+const FONT_AWESOME_PRO_CSS = fileURLToPath(
+    new URL('./node_modules/@fortawesome/fontawesome-pro/css/all.min.css', import.meta.url)
+);
+const FONT_AWESOME_FALLBACK_CSS = fileURLToPath(new URL('./assets/styles/fa.css', import.meta.url));
 const PROJECT_ASSETS = {
     app: './assets/scripts/app.ts',
     admin: './assets/scripts/admin.ts',
@@ -31,6 +37,11 @@ export default defineConfig(({ mode }) => {
     return {
         base: './',
         publicDir: false,
+        resolve: {
+            alias: {
+                'fontawesome-pro.css': fs.existsSync(FONT_AWESOME_PRO_CSS) ? FONT_AWESOME_PRO_CSS : FONT_AWESOME_FALLBACK_CSS,
+            },
+        },
         plugins: [vuePlugin({}), tailwindcss(), latteReloadPlugin],
         build: {
             outDir: './public/assets',
