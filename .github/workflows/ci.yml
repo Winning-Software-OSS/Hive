@@ -77,6 +77,9 @@ jobs:
       - name: Install dependencies
         run: composer install
 
+      - name: Audit dependencies
+        run: composer audit
+
       - name: PHPUnit
         run: composer run-script ci-test
 
