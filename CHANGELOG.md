@@ -6,14 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [4.1.1] - 2026-12-13
-## Added
+### Added
 - Added optional Font Awesome Pro support via the npm package (`.npmrc` reads `FONTAWESOME_NPM_AUTH_TOKEN` from the environment). 
 The CSS is bundled only when the package is installed; the kit `<script>` remains the default.
 - CI now installs npm dependencies with `npm ci --omit=optional` so the Font Awesome Pro package is not downloaded.
 - `package-lock.json` is now committed (no longer ignored).
 
 ## [4.1.0] - 2026-12-13
-## Added
+### Added
 - Added rate limiting/throttling for authentication requests.
 
 ### Fixed
