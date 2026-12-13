@@ -92,8 +92,11 @@ jobs:
           php-version: '8.4'
           tools: composer
 
+      - name: Install dependencies
+        run: composer install --no-scripts --no-progress
+
       - name: Audit dependencies
-        run: composer audit --locked
+        run: composer audit
 
   typescript:
     name: 'TypeScript: ESLint'
