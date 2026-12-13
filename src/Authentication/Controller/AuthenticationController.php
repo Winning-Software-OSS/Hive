@@ -68,8 +68,7 @@ class AuthenticationController extends AbstractApplicationController
         Request $request,
         RateLimiterFactoryInterface $passwordResetIpLimiter,
         RateLimiterFactoryInterface $passwordResetEmailLimiter,
-    ): Response
-    {
+    ): Response {
         $data = new RequestPasswordResetDTO();
         $form = $this->createForm(RequestPasswordResetLinkForm::class, $data);
 
