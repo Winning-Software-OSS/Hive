@@ -16,6 +16,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -56,7 +57,7 @@ class EmailVerificationController extends AbstractApplicationController
      */
     #[IsGranted(Role::ROLE_USER)]
     #[Route(path: '/authenticate/resend-verification-email', name: 'authenticate_resend_verification_email', methods: [Request::METHOD_POST])]
-    public function resendVerificationEmail(Request $request): Response
+    public function resendVerificationEmail(Request $request, RateLimiterFactoryInterface $resendVerificationLimiter): Response
     {
         $csrfToken = $request->toArray()['_token'] ?? null;
 
@@ -74,6 +75,13 @@ class EmailVerificationController extends AbstractApplicationController
                 'message' => 'User not found.',
                 'success' => false,
             ], 403);
+        }
+
+        if (!$resendVerificationLimiter->create($user->getUserIdentifier())->consume()->isAccepted()) {
+            return new JsonResponse([
+                'message' => 'Too many requests. Please try again later.',
+                'success' => false,
+            ], Response::HTTP_TOO_MANY_REQUESTS);
         }
 
         /** @var EmailVerificationTokenRepository $repository */

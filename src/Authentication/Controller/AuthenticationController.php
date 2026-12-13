@@ -21,6 +21,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 class AuthenticationController extends AbstractApplicationController
@@ -63,8 +64,11 @@ class AuthenticationController extends AbstractApplicationController
      * @throws TransportExceptionInterface
      */
     #[Route(path: '/authenticate/password-reset', name: 'authenticate_request_password_reset', methods: [Request::METHOD_GET, Request::METHOD_POST])]
-    public function requestPasswordReset(Request $request): Response
-    {
+    public function requestPasswordReset(
+        Request $request,
+        RateLimiterFactoryInterface $passwordResetIpLimiter,
+        RateLimiterFactoryInterface $passwordResetEmailLimiter,
+    ): Response {
         $data = new RequestPasswordResetDTO();
         $form = $this->createForm(RequestPasswordResetLinkForm::class, $data);
 

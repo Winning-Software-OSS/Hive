@@ -18,6 +18,7 @@ use Symfony\Component\HttpFoundation\Session\Flash\FlashBag;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
+use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
 
@@ -82,6 +83,13 @@ class OAuthAuthenticator extends OAuth2Authenticator
                     throw new AuthenticationException('Email not provided by OAuth provider.');
                 }
 
+                if (
+                    strtoupper($service) === OauthProvider::GOOGLE
+                    && ($oauthUserData['email_verified'] ?? false) !== true
+                ) {
+                    throw new CustomUserMessageAuthenticationException('Your Google email address is not verified.');
+                }
+
                 if (!is_string($oauthId) && !is_int($oauthId)) {
                     throw new AuthenticationException('Invalid OAuth user ID.');
                 }
@@ -98,6 +106,10 @@ class OAuthAuthenticator extends OAuth2Authenticator
                 }
 
                 $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
+
+                if ($user instanceof User && !$user->isVerified()) {
+                    throw new CustomUserMessageAuthenticationException('An account with this email already exists but has not been verified. Verify it using the link we emailed you, or reset its password, then sign in again.');
+                }
 
                 if (!$user instanceof User) {
                     $user = new User();
@@ -165,7 +177,12 @@ class OAuthAuthenticator extends OAuth2Authenticator
         $flashBag = $request->getSession()->getBag('flashes');
 
         if ($flashBag instanceof FlashBag) {
-            $flashBag->add('error', 'Authentication failed. Please try again.');
+            $flashBag->add(
+                'error',
+                $exception instanceof CustomUserMessageAuthenticationException
+                    ? $exception->getMessageKey()
+                    : 'Authentication failed. Please try again.'
+            );
         }
 
         return new RedirectResponse($this->router->generate('authenticate'));
