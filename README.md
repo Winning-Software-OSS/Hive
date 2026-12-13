@@ -41,7 +41,7 @@ below.
 
 ### Install JavaScript dependencies
 ```bash
-npm install
+npm ci
 ```
 
 ### Database initialisation

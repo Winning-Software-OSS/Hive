@@ -13,7 +13,7 @@
     </p>
     <div class="flex items-center gap-4 text-sm">
       <a
-        href="https://github.com/WinningSoftwareDev/hive"
+        href="https://github.com/Winning-Software-OSS/Hive"
         target="_blank"
         class="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 transition font-semibold">
         <i class="fa-brands fa-github"></i>
