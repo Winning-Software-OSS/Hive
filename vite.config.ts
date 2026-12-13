@@ -18,6 +18,12 @@ const latteReloadPlugin = {
     }
 }
 
+const PROJECT_ASSETS = {
+    app: './assets/scripts/app.ts',
+    admin: './assets/scripts/admin.ts',
+    stylesheet: './assets/styles/app.css'
+}
+
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), '');
     const devPort: string = env.VITE_LOCAL_PORT || '3000';
@@ -30,11 +36,7 @@ export default defineConfig(({ mode }) => {
             outDir: './public/assets',
             emptyOutDir: true,
             rolldownOptions: {
-                input: {
-                    app: './assets/scripts/app.ts',
-                    admin: './assets/scripts/admin.ts',
-                    stylesheet: './assets/styles/app.css'
-                },
+                input: PROJECT_ASSETS,
                 output: {
                     entryFileNames: `[name].js`,
                     chunkFileNames: `[name].js`,
@@ -61,15 +63,15 @@ export default defineConfig(({ mode }) => {
             port: parseInt(env.VITE_SERVER_PORT || '3000'),
             strictPort: true,
             https: {
-                key: fs.readFileSync('/etc/nginx/certs/{APP_NAME}.key'),
-                cert: fs.readFileSync('/etc/nginx/certs/{APP_NAME}.crt'),
+                key: fs.readFileSync('/etc/nginx/certs/' + (env.LOOM_ENVIRONMENT_NAME ?? 'app') + '.key'),
+                cert: fs.readFileSync('/etc/nginx/certs/' + (env.LOOM_ENVIRONMENT_NAME ?? 'app') + '.crt'),
             },
             cors: true,
             watch: {
                 usePolling: true,
             },
             hmr: {
-                host: '{APP_NAME}.app',
+                host: `${env.LOOM_ENVIRONMENT_NAME}.app`,
                 protocol: 'wss',
                 clientPort: parseInt(env.VITE_LOCAL_PORT || '3000')
             }

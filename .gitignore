@@ -9,9 +9,9 @@
 /package-lock.json
 /composer.lock
 /public/assets
-/vite.config.ts
 /config/reference.php
 /public/bundles
 /coverage
 /.phpunit.result.cache
 /.php-cs-fixer.cache
+/config/schema.json
