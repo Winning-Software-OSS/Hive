@@ -30,6 +30,7 @@ security:
   access_control:
     - { path: ^/authenticate, roles: PUBLIC_ACCESS }
     - { path: ^/connect, roles: PUBLIC_ACCESS }
+    - { path: ^/monitor, roles: ROLE_ADMIN }
     - { path: ^/admin, roles: ROLE_ADMIN }
     - { path: ^/api/admin, roles: ROLE_ADMIN }
 

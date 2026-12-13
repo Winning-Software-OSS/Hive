@@ -8,9 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [4.1.0] - 2026-12-13
 ## Added
 - Added rate limiting/throttling for authentication requests.
+
 ### Fixed
 - Fixed OAuth account pre-hijacking: an OAuth login is no longer linked to an existing local account unless that account is 
 verified, and Google logins now require the `email_verified` claim to be `true`.
+- Restricted `/monitor` (Liip Monitor health endpoints) to `ROLE_ADMIN`; they were previously public.
 
 ## [4.0.4] - 2026-12-13
 ### Added
