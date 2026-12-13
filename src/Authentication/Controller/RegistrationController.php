@@ -14,8 +14,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use Random\RandomException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -35,8 +37,16 @@ class RegistrationController extends AbstractApplicationController
     public function register(
         Request $request,
         UserPasswordHasherInterface $passwordHasher,
-        EmailVerificationService $verificationService
+        EmailVerificationService $verificationService,
+        RateLimiterFactoryInterface $registrationLimiter,
     ): JsonResponse {
+        if (!$registrationLimiter->create($request->getClientIp())->consume()->isAccepted()) {
+            return $this->json([
+                'success' => false,
+                'errors' => ['email' => ['Too many registration attempts. Please try again later.']],
+            ], Response::HTTP_TOO_MANY_REQUESTS);
+        }
+
         if ($this->getUser()) {
             $this->addFlash('info', 'You are already logged in.');
 
