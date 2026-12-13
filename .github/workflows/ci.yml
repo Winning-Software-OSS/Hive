@@ -80,6 +80,24 @@ jobs:
       - name: PHPUnit
         run: composer run-script ci-test
 
+  composer-audit:
+    name: 'PHP: Composer Audit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --no-scripts --no-progress
+
+      - name: Audit dependencies
+        run: composer audit
+
   typescript:
     name: 'TypeScript: ESLint'
     runs-on: ubuntu-latest
