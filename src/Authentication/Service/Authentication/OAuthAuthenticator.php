@@ -108,10 +108,7 @@ class OAuthAuthenticator extends OAuth2Authenticator
                 $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
 
                 if ($user instanceof User && !$user->isVerified()) {
-                    throw new CustomUserMessageAuthenticationException(
-                        'An account with this email already exists but has not been verified. '
-                        . 'Verify it using the link we emailed you, or reset its password, then sign in again.'
-                    );
+                    throw new CustomUserMessageAuthenticationException('An account with this email already exists but has not been verified. Verify it using the link we emailed you, or reset its password, then sign in again.');
                 }
 
                 if (!$user instanceof User) {
